@@ -1,0 +1,37 @@
+{
+  "id": "shazam-recognize",
+  "name": "听歌识曲",
+  "version": "0.1.0",
+  "minAppVersion": "0.1.8",
+  "main": "index.js",
+  "playback": "stream",
+  "permissions": {
+    "network": [
+      "amp.shazam.com",
+      "audio-ssl.itunes.apple.com",
+      "*.mzstatic.com"
+    ],
+    "process": [
+      "bin/wasapi-shazam.exe"
+    ]
+  },
+  "navigation": [
+    { "builtin": "home" },
+    { "title": "电脑内录识曲", "page": "recognize-loopback", "icon": "search" },
+    { "title": "识曲历史", "page": "history", "icon": "playlist" }
+  ],
+  "settings": [
+    {
+      "key": "duration",
+      "label": "采样时长（秒）",
+      "help": "建议 4~8 秒，默认 5 秒。时长越长抗干扰越强，但等待时间更久。",
+      "default": "5"
+    },
+    {
+      "key": "language",
+      "label": "识别结果语言",
+      "help": "Shazam 返回歌名/标签的语言区域，例如 zh-CN、en-US、ja-JP。",
+      "default": "zh-CN"
+    }
+  ]
+}
